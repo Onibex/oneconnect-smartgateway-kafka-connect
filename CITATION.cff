@@ -1,0 +1,27 @@
+# NOTE: 'license:' is intentionally omitted — PolyForm Strict/Free Trial are not in
+# the SPDX License List; 'license-url' is the CFF field for that case.
+# Validate:  pipx run cffconvert --validate
+cff-version: 1.2.0
+message: "If you reference this project, please cite it as below."
+title: "Onibex OneConnect — Smart Gateway Kafka Connect"
+abstract: >-
+  Container image recipe for the Kafka Connect workers of Onibex OneConnect
+  Smart Gateway, which deliver SAP data from Apache Kafka topics to data
+  platforms through sink connectors.
+type: software
+authors:
+  - name: "Onibex, LLC"
+    website: "https://onibex.com"
+license-url: "https://polyformproject.org/licenses/strict/1.0.0"
+version: "2.0.2"
+date-released: "2026-08-06"
+url: "https://onibex.com"
+repository-code: "https://github.com/Onibex/oneconnect-smartgateway-kafka-connect"
+keywords:
+  - kafka
+  - kafka-connect
+  - apache-kafka
+  - confluent
+  - connectors
+  - sap
+  - docker

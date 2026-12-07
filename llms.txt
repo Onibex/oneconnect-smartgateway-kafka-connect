@@ -1,0 +1,32 @@
+# Onibex OneConnect — Smart Gateway Kafka Connect
+
+> Container image recipe for the Kafka Connect workers of Onibex OneConnect Smart Gateway: Confluent's Kafka Connect base image with Onibex's sink connectors, which deliver SAP data from Apache Kafka topics to data platforms. Source-available under a dual PolyForm license (Strict 1.0.0 + Free Trial 1.0.0); commercial license available. Third-party connectors keep their own licenses.
+
+Part of the Onibex OneConnect platform. Published image: onibexenjoy/onibex-custom-sink-kafka-connectors:2.0.2 (private Docker Hub repository). Stack: Docker, Apache Kafka Connect, Confluent Platform 8.1.2.
+
+## Documentation
+
+- [README.md](https://github.com/Onibex/oneconnect-smartgateway-kafka-connect/blob/main/README.md): the image, build, example deployment and configuration
+- [plugins/README.md](https://github.com/Onibex/oneconnect-smartgateway-kafka-connect/blob/main/plugins/README.md): connector layout and how connectors are added
+- [Configuring Kafka Connect](https://github.com/Onibex/oneconnect-docs/blob/main/Smart_Gateway/Using_the_Smart_Gateway/04-Configure_Kafka_Connect.md): set up Kafka Connect from the Smart Gateway UI
+- [OneConnect Premium Kafka Connectors](https://github.com/Onibex/oneconnect-docs/blob/main/Technical_Information/04-Premium_Connectors.md): connectors available in OneConnect
+
+## Licensing
+
+- [LICENSE.md](https://github.com/Onibex/oneconnect-smartgateway-kafka-connect/blob/main/LICENSE.md): dual PolyForm Strict 1.0.0 / Free Trial 1.0.0 for the files authored by Onibex (source-available; not open source)
+- [COMMERCIAL-LICENSE.md](https://github.com/Onibex/oneconnect-smartgateway-kafka-connect/blob/main/COMMERCIAL-LICENSE.md): commercial license — contact@onibex.com
+- [THIRD-PARTY-NOTICES.md](https://github.com/Onibex/oneconnect-smartgateway-kafka-connect/blob/main/THIRD-PARTY-NOTICES.md): base image and third-party connector licenses
+
+## Optional
+
+- Repository: https://github.com/Onibex/oneconnect-smartgateway-kafka-connect
+- OneConnect docs: https://github.com/Onibex/oneconnect-docs
+- OneConnect deployment (Helm charts): https://github.com/Onibex/oneconnect-deployment
+- Onibex, LLC: https://onibex.com
+- PolyForm licenses: https://polyformproject.org/
+- Apache Kafka: https://kafka.apache.org/
+
+Apache Kafka and the Kafka logo are trademarks of the Apache Software Foundation.
+CONFLUENT is a registered trademark of Confluent, Inc.
+SAP and SAP BTP are trademarks of SAP SE.
+Onibex is an independent product and is not endorsed by or affiliated with the Apache Software Foundation, Confluent, Inc., or SAP SE.

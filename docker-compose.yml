@@ -1,0 +1,92 @@
+# Example: run one Kafka Connect worker of Onibex OneConnect Smart Gateway
+# against a Kafka cluster on Confluent Cloud.
+#
+#   cp .env.example .env      # then fill in the values
+#   docker compose up -d
+#   curl http://localhost:8083/connector-plugins
+#
+# The published image is in a private Docker Hub repository. Without access,
+# build it locally (see README.md) and change "image:" to the local tag.
+services:
+  connect:
+    image: onibexenjoy/onibex-custom-sink-kafka-connectors:2.0.2
+    restart: unless-stopped
+    hostname: connect
+    container_name: connect_${SUFFIX_ID}
+    ports:
+      # The Kafka Connect REST API has no authentication: keep it on localhost,
+      # or put an authenticating proxy in front of it.
+      - "127.0.0.1:8083:8083"
+    # Sizing used by Onibex for production workloads; lower it for a test.
+    # cpus: "6.0"
+    # mem_limit: "24g"
+    # mem_reservation: "12g"
+
+    # Avoid filling the disk with logs.
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: ${BOOTSTRAP_SERVERS}
+      CONNECT_API_KEY: ${CLUSTER_API_KEY}
+      CONNECT_API_SECRET: ${CLUSTER_API_SECRET}
+      CONNECT_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_SASL_MECHANISM: PLAIN
+      CONNECT_SASL_JAAS_CONFIG: "org.apache.kafka.common.security.plain.PlainLoginModule required username='${CLUSTER_API_KEY}' password='${CLUSTER_API_SECRET}';"
+      CONNECT_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM: https
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      CONNECT_VALUE_CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      CONNECT_KEY_CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"
+      CONNECT_REST_ADVERTISED_HOST_NAME: connect
+      CONNECT_REST_HOST_NAME: connect
+      CONNECT_REST_LISTENERS: "http://0.0.0.0:8083"
+      CONNECT_REST_PORT: 8083
+      CONNECT_REST_ADVERTISED_LISTENERS: "http://${MAIN_IP}:8083"
+      CONNECT_GROUP_ID: compose-connect-group_${SUFFIX_ID}
+      CONNECT_CONFIG_STORAGE_TOPIC: docker-connect-configs_${SUFFIX_ID}
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 3
+      CONNECT_OFFSET_FLUSH_INTERVAL_MS: 10000
+      CONNECT_OFFSET_STORAGE_TOPIC: docker-connect-offsets_${SUFFIX_ID}
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 3
+      CONNECT_STATUS_STORAGE_TOPIC: docker-connect-status_${SUFFIX_ID}
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 3
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+
+      # Consumer configuration
+      CONNECT_CONSUMER_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_CONSUMER_SASL_MECHANISM: PLAIN
+      CONNECT_CONSUMER_SASL_JAAS_CONFIG: "org.apache.kafka.common.security.plain.PlainLoginModule required username='${CLUSTER_API_KEY}' password='${CLUSTER_API_SECRET}';"
+      CONNECT_CONSUMER_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM: https
+
+      # Producer configuration
+      CONNECT_PRODUCER_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_PRODUCER_SASL_MECHANISM: PLAIN
+      CONNECT_PRODUCER_SASL_JAAS_CONFIG: "org.apache.kafka.common.security.plain.PlainLoginModule required username='${CLUSTER_API_KEY}' password='${CLUSTER_API_SECRET}';"
+      CONNECT_PRODUCER_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM: https
+
+      CONNECT_PLUGIN_PATH: "/usr/share/java,/usr/share/confluent-hub-components,/usr/share/onibex/plugins"
+      CONNECT_LOG4J_LOGGERS: org.apache.kafka=ERROR
+
+      # Additional variables, kept as in the compose file Onibex uses
+      CONFLUENT_TOPIC_BOOTSTRAP_SERVERS: ${BOOTSTRAP_SERVERS}
+      CONFLUENT_TOPIC_SECURITY_PROTOCOL: SASL_SSL
+      CONFLUENT_TOPIC_SASL_MECHANISM: PLAIN
+      CONFLUENT_TOPIC_SASL_JAAS_CONFIG: "org.apache.kafka.common.security.plain.PlainLoginModule required username='${CLUSTER_API_KEY}' password='${CLUSTER_API_SECRET}';"
+      SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"
+      CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"
+      VALUE_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      VALUE_CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      VALUE_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"
+      KEY_CONVERTER_SCHEMA_REGISTRY_URL: ${SCHEMA_REGISTRY_URL}
+      KEY_CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      KEY_CONVERTER_SCHEMA_REGISTRY_BASIC_AUTH_USER_INFO: "${SR_API_KEY}:${SR_API_SECRET}"

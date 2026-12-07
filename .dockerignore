@@ -1,0 +1,6 @@
+# The Dockerfile only copies plugins/. Keep everything else out of the build
+# context, and keep this folder's README out of the image.
+.git
+.env
+secrets/
+plugins/README.md

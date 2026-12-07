@@ -1,0 +1,25 @@
+# Local configuration and credentials: never commit them.
+.env
+secrets/
+
+# Connectors that ship in the published image but are not distributed in this
+# repository. They stay only in local build contexts, so the image keeps the
+# same content.
+plugins/onibex/Onibex-databricks-sink-connector-2.2.5/
+plugins/onibex/Onibex-db2-connect-jdbc-1.0/
+plugins/onibex/Onibex-hana-sink-connector-3.0.0/
+plugins/onibex/Onibex-snowflake-sink-connector-2.6.2/
+plugins/onibex/confluentinc-kafka-connect-http/
+plugins/onibex/confluentinc-kafka-connect-jdbc-1.3.0-Onibex_extras/
+plugins/onibex/confluentinc-kafka-connect-s3-12.1.4/
+
+# Onibex connectors not published yet.
+plugins/onibex/Onibex-kafka-postgresql-sp-connector-1.0.0/
+plugins/onibex/Onibex-procedure-trigger-sink-connector-1.0.0/
+
+# OS and editor files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
